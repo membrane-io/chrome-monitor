@@ -1,0 +1,32 @@
+[package]
+name = "chrome-monitor"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+publish = false
+description = "A macOS menu bar app that shows the headless Chrome instances on this machine"
+license = "MIT"
+repository = "https://github.com/membrane-io/chrome-monitor"
+
+[dependencies]
+base64 = "0.22"
+# winit already uses this version. The app reads the bounds and the scale of each display with it.
+core-graphics = "0.23"
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "default_fonts", "glow"] }
+egui = "0.38"
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+# The activity poll reads the TCP sockets of each Chrome and finds the process of each client.
+libproc = "0.14"
+# winit already uses these versions. The activity cards read the visible frame of the screen.
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3", default-features = false, features = ["std", "NSScreen"] }
+objc2-foundation = { version = "0.3", default-features = false, features = ["std", "NSArray", "NSGeometry"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tray-icon = "0.28"
+tungstenite = "0.30"
+winit = "0.30"
+
+# The JPEG decoder is slow without optimization. Optimize the dependencies in a debug build too.
+[profile.dev.package."*"]
+opt-level = 2
